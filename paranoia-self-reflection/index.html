@@ -1,0 +1,470 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="一個私密、非診斷性的信任與警覺自我覺察清單。"
+    />
+    <title>信任與警覺｜自我覺察清單</title>
+    <style>
+      :root {
+        --ink: #172229;
+        --muted: #59656d;
+        --paper: #fbfaf6;
+        --sage: #dce9df;
+        --sage-deep: #2f6855;
+        --sky: #dfeef4;
+        --coral: #b8443c;
+        --line: #d9dfd9;
+        --card: #ffffff;
+        --shadow: 0 18px 50px rgba(28, 49, 40, 0.11);
+      }
+
+      * { box-sizing: border-box; }
+
+      html { scroll-behavior: smooth; }
+
+      body {
+        margin: 0;
+        min-width: 320px;
+        color: var(--ink);
+        background:
+          radial-gradient(circle at 8% 0%, rgba(184, 223, 207, 0.58), transparent 27rem),
+          radial-gradient(circle at 98% 30%, rgba(200, 231, 242, 0.6), transparent 26rem),
+          var(--paper);
+        font-family: -apple-system, BlinkMacSystemFont, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+        line-height: 1.65;
+      }
+
+      a { color: #1c6253; text-underline-offset: 0.18em; }
+      a:hover { color: #0c4d40; }
+
+      .shell { width: min(100% - 2rem, 900px); margin: 0 auto; }
+
+      header { padding: 1rem 0 0; }
+
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.55rem;
+        padding: 0.45rem 0.8rem;
+        border: 1px solid rgba(47, 104, 85, 0.24);
+        border-radius: 999px;
+        color: #265c4b;
+        background: rgba(255, 255, 255, 0.65);
+        font-size: 0.9rem;
+        font-weight: 700;
+      }
+
+      .brand-mark {
+        display: inline-grid;
+        width: 1.3rem;
+        height: 1.3rem;
+        place-items: center;
+        border-radius: 50%;
+        background: var(--sage-deep);
+        color: white;
+        font-size: 0.78rem;
+      }
+
+      .hero {
+        padding: clamp(2.4rem, 7vw, 5.2rem) 0 2rem;
+        text-align: center;
+      }
+
+      .eyebrow {
+        margin: 0 0 0.8rem;
+        color: #2f6855;
+        font-size: 0.9rem;
+        font-weight: 800;
+        letter-spacing: 0.12em;
+      }
+
+      h1, h2, h3 { line-height: 1.25; }
+
+      h1 {
+        max-width: 15ch;
+        margin: 0 auto;
+        font-family: Georgia, "Noto Serif TC", "Songti TC", serif;
+        font-size: clamp(2.25rem, 7vw, 4.6rem);
+        letter-spacing: -0.055em;
+      }
+
+      .hero-copy {
+        max-width: 43rem;
+        margin: 1.4rem auto 0;
+        color: var(--muted);
+        font-size: clamp(1rem, 2vw, 1.12rem);
+      }
+
+      .notice {
+        max-width: 47rem;
+        margin: 2rem auto 0;
+        padding: 1rem 1.15rem;
+        border-left: 4px solid var(--sage-deep);
+        border-radius: 0.75rem;
+        color: #294238;
+        background: rgba(220, 233, 223, 0.77);
+        text-align: left;
+        font-size: 0.96rem;
+      }
+
+      .notice strong { color: #184b3a; }
+
+      .primary, .secondary, .answer {
+        min-height: 3rem;
+        border: 0;
+        border-radius: 0.85rem;
+        cursor: pointer;
+        font: inherit;
+        font-weight: 800;
+        transition: transform 150ms ease, box-shadow 150ms ease, background 150ms ease;
+      }
+
+      .primary {
+        margin-top: 1.8rem;
+        padding: 0.75rem 1.25rem;
+        color: white;
+        background: var(--sage-deep);
+        box-shadow: 0 10px 18px rgba(31, 92, 70, 0.22);
+      }
+
+      .primary:hover, .secondary:hover, .answer:hover { transform: translateY(-2px); }
+      .primary:focus-visible, .secondary:focus-visible, .answer:focus-visible, a:focus-visible {
+        outline: 3px solid #e2a34d;
+        outline-offset: 3px;
+      }
+
+      main { padding-bottom: 3rem; }
+
+      .quiz-wrap { margin: 0 auto; }
+
+      .quiz-card, .info-card, .result-card {
+        border: 1px solid rgba(75, 108, 92, 0.14);
+        border-radius: 1.4rem;
+        background: var(--card);
+        box-shadow: var(--shadow);
+      }
+
+      .quiz-card { overflow: hidden; }
+
+      .quiz-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        padding: 1.2rem 1.3rem 0.9rem;
+      }
+
+      .progress-label { margin: 0; color: var(--muted); font-size: 0.92rem; font-weight: 700; }
+      .progress-value { color: var(--sage-deep); font-size: 0.92rem; font-weight: 800; }
+
+      .meter { height: 0.55rem; background: #eef1ed; }
+      .meter > span { display: block; width: 0; height: 100%; background: linear-gradient(90deg, #6aa883, #2f6855); transition: width 260ms ease; }
+
+      .question { padding: clamp(1.5rem, 5vw, 3.1rem); }
+      .question-number { margin: 0 0 0.8rem; color: var(--sage-deep); font-weight: 800; }
+      .question h2 { max-width: 35rem; margin: 0; font-size: clamp(1.45rem, 4vw, 2rem); }
+      .timeframe { margin: 1rem 0 0; color: var(--muted); font-size: 0.94rem; }
+
+      .answers {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 0.7rem;
+        margin-top: 2rem;
+      }
+
+      .answer {
+        min-height: 5.25rem;
+        padding: 0.7rem 0.3rem;
+        border: 1px solid #d8e2dc;
+        color: #2b4c40;
+        background: #f8fbf8;
+        font-size: 0.92rem;
+      }
+
+      .answer span { display: block; color: #759286; font-size: 0.74rem; font-weight: 700; }
+      .answer:hover { border-color: #76a98c; background: #edf6ef; }
+
+      .quiz-foot {
+        padding: 0 1.3rem 1.2rem;
+        color: var(--muted);
+        font-size: 0.83rem;
+        text-align: center;
+      }
+
+      .result-card { padding: clamp(1.5rem, 5vw, 3rem); }
+      .result-kicker { margin: 0; color: var(--sage-deep); font-size: 0.92rem; font-weight: 800; }
+      .result-card h2 { margin: 0.45rem 0 0; font-size: clamp(1.65rem, 5vw, 2.45rem); }
+      .score-line { margin: 0.9rem 0 1.4rem; color: var(--muted); }
+      .score-chip { display: inline-block; margin-left: 0.35rem; padding: 0.2rem 0.6rem; border-radius: 999px; color: #174a39; background: var(--sage); font-weight: 800; }
+      .result-summary { margin: 0; font-size: 1.05rem; }
+
+      .next-steps {
+        margin-top: 1.5rem;
+        padding: 1.15rem 1.25rem;
+        border-radius: 1rem;
+        background: #f2f7f4;
+      }
+
+      .next-steps h3 { margin: 0; font-size: 1.05rem; }
+      .next-steps ul { margin: 0.7rem 0 0; padding-left: 1.2rem; }
+      .next-steps li + li { margin-top: 0.45rem; }
+
+      .urgent {
+        margin-top: 1.2rem;
+        padding: 1rem 1.1rem;
+        border: 1px solid #efbbb5;
+        border-radius: 0.9rem;
+        color: #6d2d28;
+        background: #fff5f3;
+      }
+
+      .urgent p { margin: 0; }
+      .urgent p + p { margin-top: 0.45rem; }
+
+      .secondary {
+        margin-top: 1.5rem;
+        padding: 0.7rem 1.05rem;
+        border: 1px solid #aac0b3;
+        color: #285b49;
+        background: white;
+      }
+
+      .info-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1rem;
+        margin-top: 1rem;
+      }
+
+      .info-card { padding: 1.25rem; }
+      .info-card h2 { margin: 0; font-size: 1.14rem; }
+      .info-card p { margin: 0.65rem 0 0; color: var(--muted); font-size: 0.95rem; }
+
+      .sources {
+        margin-top: 1rem;
+        padding: 1.25rem;
+        border-radius: 1.2rem;
+        color: #375247;
+        background: rgba(223, 238, 244, 0.64);
+      }
+
+      .sources h2 { margin: 0; font-size: 1.14rem; }
+      .sources ul { margin: 0.65rem 0 0; padding-left: 1.25rem; }
+      .sources li + li { margin-top: 0.48rem; }
+      .fine-print { margin: 0.8rem 0 0; color: var(--muted); font-size: 0.84rem; }
+
+      footer { padding: 1.5rem 0 2.8rem; color: var(--muted); font-size: 0.85rem; text-align: center; }
+
+      [hidden] { display: none !important; }
+
+      @media (max-width: 620px) {
+        .shell { width: min(100% - 1.2rem, 900px); }
+        .answers { grid-template-columns: 1fr; }
+        .answer { min-height: 3.55rem; text-align: left; padding-left: 1rem; }
+        .answer span { display: inline; margin-left: 0.35rem; }
+        .info-grid { grid-template-columns: 1fr; }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="shell">
+      <div class="brand"><span class="brand-mark" aria-hidden="true">◎</span>私密自我覺察</div>
+    </header>
+
+    <main class="shell">
+      <section class="hero" id="intro">
+        <p class="eyebrow">TRUST · VIGILANCE · REFLECTION</p>
+        <h1>信任與警覺<br />自我覺察清單</h1>
+        <p class="hero-copy">
+          當「別人是不是在針對我？」這類念頭反覆出現時，先溫和地看看它對生活造成多少負擔。這份八題清單可幫你整理近兩週的經驗。
+        </p>
+        <div class="notice">
+          <strong>請先知道：</strong>這是原創的自我覺察工具，<strong>不是經驗證的量表、診斷或醫療建議</strong>。警覺有時也可能是對真實處境的反應，請優先照顧自己的安全。若這些感受讓你害怕、孤立或難以生活，可以尋求專業支持。
+        </div>
+        <button class="primary" id="start-button" type="button">開始私密自我覺察</button>
+      </section>
+
+      <section class="quiz-wrap" id="quiz" hidden aria-labelledby="question-title">
+        <div class="quiz-card">
+          <div class="quiz-top">
+            <p class="progress-label" id="progress-label">正在整理近兩週的感受</p>
+            <span class="progress-value" id="progress-value">1 / 8</span>
+          </div>
+          <div class="meter" aria-hidden="true"><span id="progress-bar"></span></div>
+          <div class="question">
+            <p class="question-number" id="question-number">第 1 題</p>
+            <h2 id="question-title" tabindex="-1"></h2>
+            <p class="timeframe">請依「過去兩週」的實際感受作答。</p>
+            <div class="answers" id="answers" role="group" aria-label="作答選項"></div>
+          </div>
+          <p class="quiz-foot">不計時，隨時可以停止並關閉頁面。答案只會留在此頁面的暫時記憶中；我們不傳送、儲存或追蹤你的回答。</p>
+        </div>
+      </section>
+
+      <section id="results" hidden aria-live="polite" aria-labelledby="result-title">
+        <div class="result-card">
+          <p class="result-kicker">完成了，謝謝你認真照看自己的感受。</p>
+          <h2 id="result-title" tabindex="-1"></h2>
+          <p class="score-line">回顧過去兩週，你的回答：</p>
+          <p class="result-summary" id="result-summary"></p>
+          <ul id="frequent-list"></ul>
+          <div class="next-steps">
+            <h3>可以試著做的下一步</h3>
+            <ul id="next-steps-list"></ul>
+          </div>
+          <div class="urgent">
+            <p><strong>若你或他人有立即危險，或你覺得自己可能傷害自己／他人：</strong>請立刻撥打台灣 <strong>110</strong> 或 <strong>119</strong>，或前往急診。</p>
+            <p>情緒困擾、需要有人談談時，可撥 <a href="https://dep.mohw.gov.tw/domhAoh/cp-4906-54077-107.html" target="_blank" rel="noopener noreferrer">1925 安心專線</a>（24 小時、免付費）。</p>
+          </div>
+          <button class="secondary" id="restart-button" type="button">重新整理一次</button>
+        </div>
+      </section>
+
+      <section class="info-grid" aria-label="使用說明">
+        <article class="info-card">
+          <h2>如何看待結果</h2>
+          <p>結果整理你選擇「經常」或「幾乎總是」的經驗，並不能判定你是否有偏執。無論回答如何，只要感到困擾，或睡眠、生活、人際關係及安全感受到影響，都可以尋求支持。</p>
+        </article>
+        <article class="info-card">
+          <h2>想做正式評估？</h2>
+          <p>研究中常使用 R-GPTS（Revised Green et al. Paranoid Thoughts Scale）評估被害與關係意念。正式解讀宜交由受訓的心理健康專業人員，並放在完整的個人情況中理解。</p>
+        </article>
+      </section>
+
+      <section class="sources" aria-labelledby="sources-title">
+        <h2 id="sources-title">延伸閱讀與依據</h2>
+        <ul>
+          <li><a href="https://www.psy.ox.ac.uk/research/oxford-cognitive-approaches-to-psychosis/resources/assessment-tools/revised-green-et-al-paranoid-thoughts-scale" target="_blank" rel="noopener noreferrer">牛津大學：R-GPTS 官方量表資源</a>（本頁未重製其題目或臨床計分方式）。</li>
+          <li><a href="https://pubmed.ncbi.nlm.nih.gov/30234319/" target="_blank" rel="noopener noreferrer">自陳式偏執想法測量工具的系統性回顧</a>（Freeman 等人的量測研究背景）。</li>
+          <li><a href="https://www.mohw.gov.tw/cp-23-135-1.html" target="_blank" rel="noopener noreferrer">衛生福利部：1925 安心專線</a>。</li>
+        </ul>
+        <p class="fine-print">本頁沒有登入、廣告、分析工具或資料庫；作答資料不會離開你的裝置。</p>
+      </section>
+    </main>
+
+    <footer class="shell">給自己一點空間：感受值得被理解，也值得得到支持。</footer>
+
+    <script>
+      const questions = [
+        "我會反覆猜想別人的話或表情，是否另有針對我的意思。",
+        "即使缺少明確證據，我仍很難放下對他人意圖的擔心。",
+        "我因為害怕被批評、排斥或利用，而避開原本需要的互動。",
+        "我會反覆確認別人是否正在談論、監看或針對我。",
+        "即使親近的人提出不同的解釋，我也很難暫時把這些想法放在一旁。",
+        "警覺或不安全感影響了我的睡眠、專心或日常安排。",
+        "我因為難以信任他人，而感到孤立或很難求助。",
+        "這些擔心已影響我的工作、學習、人際關係或生活品質。"
+      ];
+
+      const options = [
+        { label: "從不", value: 0 },
+        { label: "偶爾", value: 1 },
+        { label: "有時", value: 2 },
+        { label: "經常", value: 3 },
+        { label: "幾乎總是", value: 4 }
+      ];
+
+      const steps = [
+        "留意讓你緊繃的情境，記下你的感受、已知的事實與生活受到的影響。",
+        "如果願意，可以找安全、可信任的人談談，請對方陪伴你。",
+        "不論回答如何，若感到困擾、睡眠或生活受影響，都可以尋求心理師、身心科／精神科或社區心理衛生中心的支持。"
+      ];
+
+      const intro = document.querySelector("#intro");
+      const quiz = document.querySelector("#quiz");
+      const results = document.querySelector("#results");
+      const questionTitle = document.querySelector("#question-title");
+      const questionNumber = document.querySelector("#question-number");
+      const answersNode = document.querySelector("#answers");
+      const progressValue = document.querySelector("#progress-value");
+      const progressBar = document.querySelector("#progress-bar");
+      const resultTitle = document.querySelector("#result-title");
+      const resultSummary = document.querySelector("#result-summary");
+      const frequentList = document.querySelector("#frequent-list");
+      const nextStepsList = document.querySelector("#next-steps-list");
+
+      let currentQuestion = 0;
+      let answers = [];
+
+      function scrollToElement(element) {
+        element.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+
+      function renderQuestion() {
+        const number = currentQuestion + 1;
+        questionNumber.textContent = `第 ${number} 題`;
+        questionTitle.textContent = questions[currentQuestion];
+        progressValue.textContent = `${number} / ${questions.length}`;
+        progressBar.style.width = `${((currentQuestion + 1) / questions.length) * 100}%`;
+        answersNode.replaceChildren();
+
+        options.forEach((option) => {
+          const button = document.createElement("button");
+          button.className = "answer";
+          button.type = "button";
+          button.textContent = option.label;
+          button.addEventListener("click", () => selectAnswer(option.value));
+          answersNode.append(button);
+        });
+        questionTitle.focus({ preventScroll: true });
+      }
+
+      function selectAnswer(value) {
+        answers[currentQuestion] = value;
+        currentQuestion += 1;
+
+        if (currentQuestion < questions.length) {
+          renderQuestion();
+          return;
+        }
+
+        showResults();
+      }
+
+      function showResults() {
+        const frequent = questions.filter((question, index) => answers[index] >= 3);
+        quiz.hidden = true;
+        results.hidden = false;
+        resultTitle.textContent = "你的自我覺察整理";
+        resultSummary.textContent = frequent.length
+          ? "以下是你選擇「經常」或「幾乎總是」的經驗。這份整理不能判定疾病或診斷。"
+          : "這次沒有題目選擇「經常」或「幾乎總是」。只要有任何感受讓你困擾，仍值得尋求支持。";
+        frequentList.replaceChildren();
+        frequent.forEach((question) => {
+          const item = document.createElement("li");
+          item.textContent = question;
+          frequentList.append(item);
+        });
+        nextStepsList.replaceChildren();
+        steps.forEach((step) => {
+          const item = document.createElement("li");
+          item.textContent = step;
+          nextStepsList.append(item);
+        });
+        scrollToElement(results);
+        resultTitle.focus({ preventScroll: true });
+      }
+
+      function startQuiz() {
+        currentQuestion = 0;
+        answers = [];
+        intro.hidden = true;
+        results.hidden = true;
+        quiz.hidden = false;
+        renderQuestion();
+        scrollToElement(quiz);
+      }
+
+      document.querySelector("#start-button").addEventListener("click", startQuiz);
+      document.querySelector("#restart-button").addEventListener("click", startQuiz);
+    </script>
+  </body>
+</html>
